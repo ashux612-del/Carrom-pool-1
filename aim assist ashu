@@ -1,0 +1,39 @@
+from PIL import Image, ImageDraw
+import os
+
+# --- PATHS ---
+img_path = '/sdcard/Download/carrom.jpg'
+save_path = '/sdcard/Download/carrom_guide.jpg'
+
+if not os.path.exists(img_path):
+    print("❌ 'carrom.jpg' nahi mili!")
+else:
+    img = Image.open(img_path).convert("RGB")
+    draw = ImageDraw.Draw(img)
+    
+    # 🎯 ACCURATE COORDINATES (Offset Adjusted)
+    # Queen ka center point (Adjusted for Padding)
+    qx, qy = 540, 1220  
+    
+    # Pockets (Adjusted for border spacing)
+    # [TL, TR, BL, BR]
+    pockets = [(85, 770), (1000, 760), (85, 1680), (1000, 1680)]
+    
+    # Striker (Bottom Center)
+    striker = (540, 1530)
+    
+    # --- DRAWING ---
+    # 1. Queen Circle (Lime Green)
+    draw.ellipse([qx-35, qy-35, qx+35, qy+35], outline=(0, 255, 0), width=5)
+    
+    # 2. Lines to 4 Pockets
+    for px, py in pockets:
+        draw.line([(qx, qy), (px, py)], fill=(290, 290, 290), width=6)
+        # Pocket par Yellow dot
+        draw.ellipse([px-30, py-30, px+30, py+30], fill=(270, 270, 0))
+            
+    # 3. Striker Guide Line (Cyan)
+    draw.line([striker, (qx, qy)], fill=(0, 255, 255), width=6)
+    
+    img.save(save_path)
+    print("✅ Perfect Alignment Done! Check 'carrom_guide.jpg'.")
